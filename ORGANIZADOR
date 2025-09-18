@@ -1,0 +1,455 @@
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TOGAF ADM - Organizador Visual</title>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --secondary: #475569;
+            --accent: #6366f1;
+            --light: #f8fafc;
+            --muted: #94a3b8;
+            --background: #ffffff;
+            --foreground: #1e293b;
+            --card-bg: #f1f5f9;
+            --border: #e2e8f0;
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background-color: var(--background);
+            color: var(--foreground);
+            line-height: 1.6;
+            padding: 0;
+            margin: 0;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        header {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding: 2rem 1rem;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+            color: white;
+            border-radius: 0 0 1rem 1rem;
+        }
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .intro {
+            background-color: var(--card-bg);
+            padding: 2rem;
+            border-radius: 1rem;
+            margin-bottom: 3rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+        .intro h2 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+        .adm-diagram {
+            position: relative;
+            width: 100%;
+            height: 600px;
+            margin: 3rem auto;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .central-circle {
+            position: absolute;
+            width: 150px;
+            height: 150px;
+            background-color: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-weight: bold;
+            text-align: center;
+            z-index: 10;
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .central-circle:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 16px rgba(37, 99, 235, 0.4);
+        }
+        .phase {
+            position: absolute;
+            width: 120px;
+            height: 120px;
+            background-color: var(--background);
+            border: 3px solid var(--primary);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            font-weight: 600;
+            color: var(--primary);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            z-index: 5;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            padding: 0.5rem;
+        }
+        .phase:hover {
+            background-color: var(--primary);
+            color: white;
+            transform: scale(1.1);
+            box-shadow: 0 6px 12px rgba(37, 99, 235, 0.3);
+        }
+        .connector {
+            position: absolute;
+            height: 2px;
+            background-color: var(--muted);
+            transform-origin: 0 0;
+            z-index: 1;
+        }
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 100;
+            justify-content: center;
+            align-items: center;
+        }
+        .modal-content {
+            background-color: var(--background);
+            padding: 2rem;
+            border-radius: 1rem;
+            max-width: 600px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            position: relative;
+        }
+        .close-btn {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--muted);
+            background: none;
+            border: none;
+        }
+        .close-btn:hover {
+            color: var(--foreground);
+        }
+        .conclusion {
+            background-color: var(--card-bg);
+            padding: 2rem;
+            border-radius: 1rem;
+            margin-top: 3rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+        .conclusion h2 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+        footer {
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+            color: var(--muted);
+            font-size: 0.9rem;
+        }
+        @media (max-width: 768px) {
+            .adm-diagram {
+                height: 500px;
+                transform: scale(0.8);
+            }
+            
+            .phase {
+                width: 100px;
+                height: 100px;
+                font-size: 0.9rem;
+            }
+            
+            .central-circle {
+                width: 120px;
+                height: 120px;
+                font-size: 0.9rem;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+        }
+        @media (max-width: 480px) {
+            .container {
+                padding: 1rem;
+            }
+            
+            .adm-diagram {
+                height: 400px;
+                transform: scale(0.7);
+            }
+            .phase {
+                width: 80px;
+                height: 80px;
+                font-size: 0.8rem;
+            }
+            
+            .central-circle {
+                width: 100px;
+                height: 100px;
+                font-size: 0.8rem;
+            }
+            
+            .intro, .conclusion {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+
+    </head>
+<body>
+    <header>
+        <div class="container">
+            <h1>Designing Enterprise Architecture Using TOGAF Architecture Development Method</h1>
+            <p class="subtitle">Un organizador visual interactivo basado en la investigación de Hermawan & Sumitra (2019)</p>
+        </div>
+    </header>
+    <div class="container">
+        <section class="intro">
+            <h2>¿Qué es TOGAF y el ADM?</h2>
+            <p>TOGAF (The Open Group Architecture Framework) es un framework de arquitectura empresarial que proporciona un enfoque holistico para el diseño, planificación, implementación y gobierno de una arquitectura de información empresarial. El método de desarrollo de arquitectura (ADM) es el núcleo de TOGAF, describiendo un ciclo de vida completo para el desarrollo de la arquitectura.</p>
+            <p>El ADM es un método iterativo que consta de varias fases que ayudan a las organizaciones a transformarse de manera estructurada, asegurando que todos los aspectos de la arquitectura empresarial estén alineados con los objetivos del negocio.</p>
+        </section>
+        <div class="adm-diagram" id="admDiagram">
+            <!-- Fases del ADM se insertarán mediante JavaScript -->
+        </div>
+        <section class="conclusion">
+            <h2>Conclusiones</h2>
+            <p>El método ADM de TOGAF es una herramienta invaluable para diseñar arquitecturas empresariales porque proporciona un enfoque probado, completo y metódico para la transformación empresarial. Su naturaleza iterativa y cíclica permite la adaptación continua a los cambios del negocio, mientras que su énfasis en la gobernanza asegura que las decisiones arquitectónicas estén alineadas con la estrategia organizacional.</p>
+            <p>Al seguir el ciclo ADM, las organizaciones pueden gestionar mejor la complejidad, reducir riesgos, aumentar la agilidad y asegurar que sus inversiones en tecnología entreguen valor empresarial tangible.</p>
+        </section>
+    </div>
+    <footer>
+        <div class="container">
+            <p>© 2023 - Organizador Visual TOGAF ADM | Basado en Hermawan & Sumitra (2019)</p>
+        </div>
+    </footer>
+     <div class="modal" id="phaseModal">
+        <div class="modal-content">
+            <button class="close-btn" id="closeModal">&times;</button>
+            <div id="modalContent"></div>
+        </div>
+    </div>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Datos de las fases del ADM
+            const phases = [
+                {
+                    id: 'preliminary',
+                    name: 'Preliminary',
+                    angle: 0,
+                    description: 'Esta fase preparatoria permite a la organización establecer los fundamentos necesarios para el éxito del esfuerzo de arquitectura. Incluye la definición del alcance, la identificación de stakeholders, la establecimiento de principios arquitectónicos y la creación del marco de trabajo de gobierno.',
+                    objectives: [
+                        'Establecer la capacidad arquitectónica dentro de la organización',
+                        'Definir los principios, framework y metodologías de arquitectura',
+                        'Identificar stakeholders y establecer comités de gobierno',
+                        'Definir el alcance inicial y el plan de trabajo'
+                    ]
+                },
+                {
+                    id: 'vision',
+                    name: 'Architecture Vision',
+                    angle: 40,
+                    description: 'La fase de visión establece el punto de partida para el ciclo de desarrollo de arquitectura. Aquí se define el caso de negocio para la arquitectura, se identifican las partes interesadas y se crea una visión arquitectónica que guiará todo el proceso.',
+                    objectives: [
+                        'Validar el contexto empresarial y los drivers de negocio',
+                        'Crear la declaración de visión arquitectónica',
+                        'Definir el alcance y las restricciones',
+                        'Obtener aprobación de los stakeholders para proceder'
+                    ]
+                },
+                {
+                    id: 'business',
+                    name: 'Business Architecture',
+                    angle: 80,
+                    description: 'En esta fase se desarrolla la arquitectura del negocio, describiendo la estructura empresarial actual y objetivo en términos de procesos de negocio, organización, ubicaciones y capacidades.',
+                    objectives: [
+                        'Desarrollar la arquitectura de negocio objetivo',
+                        'Realizar análisis de brechas entre baseline y target',
+                        'Identificar oportunidades de mejora de procesos',
+                        'Alinear capacidades de negocio con estrategia organizacional'
+                    ]
+                },
+                {
+                    id: 'information',
+                    name: 'Information Systems Architecture',
+                    angle: 120,
+                    description: 'Esta fase se enfoca en desarrollar la arquitectura de sistemas de información, incluyendo both datos y aplicaciones. Define cómo la información es almacenada, gestionada y accedida para soportar los procesos de negocio.',
+                    objectives: [
+                        'Definir la arquitectura de datos y aplicaciones objetivo',
+                        'Especificar modelos de datos y flujos de información',
+                        'Identificar sistemas aplicaciones necesarios',
+                        'Asegurar coherencia entre arquitectura de información y de negocio'
+                    ]
+                },
+                {
+                    id: 'technology',
+                    name: 'Technology Architecture',
+                    angle: 160,
+                    description: 'La fase de arquitectura tecnológica describe la infraestructura hardware y software necesaria para soportar las arquitecturas de aplicación y datos definidas previamente.',
+                    objectives: [
+                        'Definir la arquitectura tecnológica objetivo',
+                        'Especificar plataformas, infraestructura y servicios técnicos',
+                        'Seleccionar estándares tecnológicos y productos',
+                        'Asegurar que la tecnología soporta los requisitos de negocio'
+                    ]
+                },
+                {
+                    id: 'opportunities',
+                    name: 'Opportunities & Solutions',
+                    angle: 200,
+                    description: 'Esta fase identifica las oportunidades de implementación y genera el plan de migración inicial. Se enfoca en cómo realizar la transición desde la arquitectura actual a la arquitectura objetivo.',
+                    objectives: [
+                        'Identificar y evaluar opciones de implementación',
+                        'Desarrollar estrategias de migración de alto nivel',
+                        'Priorizar proyectos y actividades de migración',
+                        'Identificar dependencias entre proyectos'
+                    ]
+                },
+                {
+                    id: 'migration',
+                    name: 'Migration Planning',
+                    angle: 240,
+                    description: 'En esta fase se desarrolla el plan detallado de migración, incluyendo la secuencia de proyectos, estimaciones de costos, beneficios y riesgos asociados con la implementación.',
+                    objectives: [
+                        'Desarrollar el plan detallado de implementación',
+                        'Estimar recursos, costos y cronogramas',
+                        'Definir métricas de éxito y KPIs',
+                        'Realizar análisis de riesgos y plan de mitigación'
+                    ]
+                },
+                {
+                    id: 'implementation',
+                    name: 'Implementation Governance',
+                    angle: 280,
+                    description: 'Esta fase asegura que la implementación de la arquitectura se realiza de acuerdo con los planes definidos y los estándares arquitectónicos establecidos.',
+                    objectives: [
+                        'Establecer mecanismos de governance para la implementación',
+                        'Realizar seguimiento y control de proyectos',
+                        'Asegurar el cumplimiento con la arquitectura definida',
+                        'Gestionar desviaciones y solicitudes de cambio'
+                    ]
+                },
+                {
+                    id: 'change',
+                    name: 'Architecture Change Management',
+                    angle: 320,
+                    description: 'La fase de gestión del cambio arquitectónico establece procesos para gestionar cambios en la arquitectura una vez implementada, asegurando que evoluciona de manera controlada para seguir satisfaciendo las necesidades del negocio.',
+                    objectives: [
+                        'Establecer procesos para gestión de cambios arquitectónicos',
+                        'Monitorear el desempeño de la arquitectura implementada',
+                        'Gestionar solicitudes de cambio y evaluar su impacto',
+                        'Mantener la integridad de la arquitectura a lo largo del tiempo'
+                    ]
+                },
+                {
+                    id: 'requirements',
+                    name: 'Requirements Management',
+                    angle: 0,
+                    description: 'Esta fase central gestiona los requisitos a lo largo de todo el ciclo ADM, asegurando que todos los requisitos del negocio son capturados, analizados y atendidos adecuadamente en la arquitectura.',
+                    objectives: [
+                        'Capturar, almacenar y gestionar requisitos arquitectónicos',
+                        'Asegurar trazabilidad entre requisitos y soluciones',
+                        'Gestionar cambios en los requisitos durante el ciclo',
+                        'Mantener un repositorio centralizado de requisitos'
+                    ]
+                }
+            ];
+            
+            // Configuración del diagrama
+            const diagram = document.getElementById('admDiagram');
+            const centerX = diagram.offsetWidth / 2;
+            const centerY = diagram.offsetHeight / 2;
+            const radius = 200;
+            // Crear el círculo central (Requirements Management)
+            const centralPhase = phases.find(p => p.id === 'requirements');
+            const centralCircle = document.createElement('div');
+            centralCircle.className = 'central-circle';
+            centralCircle.textContent = centralPhase.name;
+            centralCircle.style.left = (centerX - 75) + 'px';
+            centralCircle.style.top = (centerY - 75) + 'px';
+            centralCircle.addEventListener('click', () => showPhaseDetails(centralPhase));
+            diagram.appendChild(centralCircle);
+            // Crear las fases alrededor del círculo central
+            phases.filter(p => p.id !== 'requirements').forEach(phase => {
+                const angle = (phase.angle * Math.PI) / 180;
+                const x = centerX + radius * Math.cos(angle) - 60;
+                const y = centerY + radius * Math.sin(angle) - 60;
+                
+                const phaseElement = document.createElement('div');
+                phaseElement.className = 'phase';
+                phaseElement.textContent = phase.name;
+                phaseElement.style.left = x + 'px';
+                phaseElement.style.top = y + 'px';
+                phaseElement.addEventListener('click', () => showPhaseDetails(phase));
+                
+                diagram.appendChild(phaseElement);
+                // Crear conectores
+                const connector = document.createElement('div');
+                connector.className = 'connector';
+                connector.style.width = radius + 'px';
+                connector.style.left = centerX + 'px';
+                connector.style.top = centerY + 'px';
+                connector.style.transform = `rotate(${phase.angle}deg)`;
+                diagram.appendChild(connector);
+            });
+            // Modal functionality
+            const modal = document.getElementById('phaseModal');
+            const modalContent = document.getElementById('modalContent');
+            const closeModal = document.getElementById('closeModal');
+            function showPhaseDetails(phase) {
+                modalContent.innerHTML = `
+                    <h2>${phase.name}</h2>
+                    <p>${phase.description}</p>
+                    <h3>Objetivos Principales:</h3>
+                    <ul>
+                        ${phase.objectives.map(obj => `<li>${obj}</li>`).join('')}
+                    </ul>
+                `;
+                modal.style.display = 'flex';
+            }
+            closeModal.addEventListener('click', () => {
+                modal.style.display = 'none';
+            });
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) {
+                    modal.style.display = 'none';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
